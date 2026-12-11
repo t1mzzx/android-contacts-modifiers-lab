@@ -8,22 +8,54 @@ import ru.yandex.practicum.contacts.model.ContactType;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public class MainUiState {
+class MainUiState {
 
-    public boolean searchVisibility = false;
-    public boolean resetSearchButtonVisibility = false;
+    private boolean searchVisibility = false;
+    private boolean resetSearchButtonVisibility = false;
 
-    public Actions actions = new Actions();
-    public MenuBadges menuBadges = new MenuBadges();
+    private Actions actions = new Actions();
+    private MenuBadges menuBadges = new MenuBadges();
 
     @NonNull
     public MainUiState copy() {
         final MainUiState copy = new MainUiState();
-        copy.searchVisibility = searchVisibility;
-        copy.resetSearchButtonVisibility = resetSearchButtonVisibility;
-        copy.actions = actions.copy();
-        copy.menuBadges = menuBadges.copy();
+        copy.setSearchVisibility(isSearchVisibility());
+        copy.setResetSearchButtonVisibility(isResetSearchButtonVisibility());
+        copy.setActions(getActions().copy());
+        copy.setMenuBadges(getMenuBadges().copy());
         return copy;
+    }
+
+    public boolean isSearchVisibility() {
+        return searchVisibility;
+    }
+
+    public void setSearchVisibility(boolean searchVisibility) {
+        this.searchVisibility = searchVisibility;
+    }
+
+    public boolean isResetSearchButtonVisibility() {
+        return resetSearchButtonVisibility;
+    }
+
+    public void setResetSearchButtonVisibility(boolean resetSearchButtonVisibility) {
+        this.resetSearchButtonVisibility = resetSearchButtonVisibility;
+    }
+
+    public Actions getActions() {
+        return actions;
+    }
+
+    public void setActions(Actions actions) {
+        this.actions = actions;
+    }
+
+    public MenuBadges getMenuBadges() {
+        return menuBadges;
+    }
+
+    public void setMenuBadges(MenuBadges menuBadges) {
+        this.menuBadges = menuBadges;
     }
 
     public static class Actions {
